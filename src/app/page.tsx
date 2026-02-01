@@ -135,7 +135,7 @@ export default function HomePage() {
               <p className="text-sm font-semibold uppercase tracking-widest text-brand">
                 Norwalk, Connecticut
               </p>
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 font-display text-4xl font-bold uppercase tracking-wide text-primary-foreground sm:text-5xl lg:text-6xl">
                 Built Strong.{" "}
                 <span className="text-brand">Crafted Right.</span>
               </h1>
@@ -211,7 +211,7 @@ export default function HomePage() {
             <p className="text-sm font-semibold uppercase tracking-widest text-brand">
               What We Do
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Our Services
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
@@ -250,7 +250,7 @@ export default function HomePage() {
             <p className="text-sm font-semibold uppercase tracking-widest text-brand">
               Our Work
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Recent Projects
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
@@ -290,7 +290,7 @@ export default function HomePage() {
               <p className="text-sm font-semibold uppercase tracking-widest text-brand">
                 Why Vinny&apos;s
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
                 Quality You Can Count On
               </h2>
               <p className="mt-4 text-muted-foreground">
@@ -366,7 +366,7 @@ export default function HomePage() {
             <p className="text-sm font-semibold uppercase tracking-widest text-brand">
               How It Works
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Simple Process, Great Results
             </h2>
           </div>
@@ -420,7 +420,7 @@ export default function HomePage() {
             <p className="text-sm font-semibold uppercase tracking-widest text-brand">
               Get Started
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Request a Free Quote
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">

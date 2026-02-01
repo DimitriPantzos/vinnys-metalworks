@@ -1,4 +1,4 @@
-import { Flame, Phone, Mail, MapPin, Clock } from "lucide-react"
+import { Phone, Mail, MapPin, Clock } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 
 export function Footer() {
@@ -7,14 +7,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2">
-              <Flame className="h-6 w-6 text-brand" />
-              <div className="flex flex-col leading-tight">
-                <span className="text-lg font-bold">Vinny&apos;s</span>
-                <span className="text-[10px] font-medium uppercase tracking-widest text-primary-foreground/60">
-                  Metal Fabricators
-                </span>
-              </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-display text-xl font-bold uppercase tracking-wider">
+                Vinny&apos;s
+              </span>
+              <span className="mt-1 flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.2em] text-primary-foreground/60">
+                <span className="h-px w-3 bg-brand" />
+                Custom Metal Fabricators
+                <span className="h-px w-3 bg-brand" />
+              </span>
             </div>
             <p className="mt-4 text-sm text-primary-foreground/70">
               Quality custom metal fabrication, welding, and repair services. Built to last, crafted with precision.

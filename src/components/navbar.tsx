@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Menu, Flame } from "lucide-react"
+import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 
@@ -18,14 +18,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#home" className="flex items-center gap-2">
-          <Flame className="h-7 w-7 text-brand" />
-          <div className="flex flex-col leading-tight">
-            <span className="text-lg font-bold tracking-tight text-primary">
+        <a href="#home" className="flex items-center gap-3">
+          <div className="flex flex-col items-center leading-none">
+            <span className="font-display text-xl font-bold uppercase tracking-wider text-primary">
               Vinny&apos;s
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-              Metal Fabricators
+            <span className="mt-0.5 flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="hidden h-px w-3 bg-brand sm:block" />
+              Custom Metal Fabricators
+              <span className="hidden h-px w-3 bg-brand sm:block" />
             </span>
           </div>
         </a>
@@ -67,8 +68,9 @@ export function Navbar() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72">
             <SheetTitle className="flex items-center gap-2 px-2">
-              <Flame className="h-5 w-5 text-brand" />
-              <span className="font-bold">Vinny&apos;s</span>
+              <span className="font-display text-lg font-bold uppercase tracking-wider">
+                Vinny&apos;s
+              </span>
             </SheetTitle>
             <nav className="mt-6 flex flex-col gap-1">
               {navLinks.map((link) => {
