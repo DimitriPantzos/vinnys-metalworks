@@ -56,7 +56,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 shrink-0 text-brand mt-0.5" />
-                <span>Connecticut</span>
+                <span>176 Main St, Norwalk, CT 06851</span>
               </li>
               <li className="flex items-start gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-brand mt-0.5" />
@@ -73,7 +73,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 text-center text-sm text-primary-foreground/50 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} Vinny&apos;s Custom Metal Fabricators. All rights reserved.</p>
-          <p>Serving Connecticut and surrounding areas</p>
+          <p>176 Main St, Norwalk, CT 06851</p>
         </div>
       </div>
     </footer>

@@ -252,7 +252,7 @@ export default function QuotePage() {
                       <div>
                         <p className="text-sm font-medium">Location</p>
                         <p className="text-sm text-muted-foreground">
-                          Connecticut
+                          176 Main St, Norwalk, CT 06851
                         </p>
                       </div>
                     </li>

@@ -153,10 +153,10 @@ export default function AboutPage() {
               Proudly Serving Connecticut
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Based in Connecticut, we serve residential and commercial clients
-              throughout the state and surrounding areas. We handle on-site
-              installations and can work with clients remotely on custom
-              fabrication projects that ship anywhere.
+              Located at 176 Main St in Norwalk, CT, we serve residential and
+              commercial clients throughout Connecticut and the surrounding
+              areas. We handle on-site installations and can work with clients
+              remotely on custom fabrication projects that ship anywhere.
             </p>
           </div>
         </div>
