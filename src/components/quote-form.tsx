@@ -40,7 +40,7 @@ export function QuoteForm() {
     const form = e.currentTarget
     const formData = new FormData(form)
     formData.append("service", service)
-    formData.append("_subject", `New Quote Request: ${service}`)
+    formData.append("_subject", `New Project Inquiry: ${service}`)
 
     try {
       const res = await fetch("https://formsubmit.co/ajax/Vcmf2022@yahoo.com", {
@@ -65,11 +65,11 @@ export function QuoteForm() {
       <div className="flex flex-col items-center rounded-xl border bg-card p-12 text-center">
         <CheckCircle className="h-16 w-16 text-brand" />
         <h3 className="mt-6 text-2xl font-bold text-primary">
-          Quote Request Received!
+          Message Received!
         </h3>
         <p className="mt-3 max-w-md text-muted-foreground">
-          We&apos;ll review your project and get back to you within one business
-          day. For urgent projects, call us directly.
+          We&apos;ll review your project details and reach out to discuss next
+          steps. For urgent projects, call us directly.
         </p>
         <Button
           asChild
@@ -163,7 +163,7 @@ export function QuoteForm() {
         ) : (
           <>
             <Send className="mr-2 h-4 w-4" />
-            Submit Quote Request
+            Send Message
           </>
         )}
       </Button>

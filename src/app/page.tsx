@@ -16,6 +16,7 @@ import {
   ArrowRight,
   Send,
   Settings,
+  MapPinned,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -75,52 +76,120 @@ const services = [
 const galleryItems = [
   {
     src: "/images/gallery/A0D7BFA6-145A-41EA-847B-B47CE85FA432.jpeg",
+    alt: "Custom grand staircase railing fabricated and installed in Norwalk CT by Vinny's Metal Fabricators",
     title: "Grand Staircase Railing",
   },
   {
     src: "/images/gallery/0365FBB2-CFD5-4EEC-8D81-17C178F426AC.jpeg",
+    alt: "Modern horizontal metal railing for residential staircase in Fairfield County Connecticut",
     title: "Modern Horizontal Railing",
   },
   {
     src: "/images/gallery/D32FB076-4C76-4A7E-8405-59D345DE0537.jpeg",
+    alt: "Custom steel and glass barn doors fabricated for Connecticut home by Vinny's Custom Metal Fabricators",
     title: "Steel & Glass Barn Doors",
   },
   {
     src: "/images/gallery/03838813-EDF6-4D14-903C-2BF3BC62B00A.jpeg",
+    alt: "Custom metal fireplace surround and decorative metalwork in Norwalk CT home",
     title: "Custom Fireplace Surround",
   },
   {
     src: "/images/gallery/975FBA62-BE18-4069-B5C9-2623427EDEE1.jpeg",
+    alt: "Exterior cable railing system installed on Connecticut deck by local metal fabricator",
     title: "Exterior Cable Railing",
   },
   {
     src: "/images/gallery/E249D1D5-DCF3-4E05-8804-10442367F8DA.jpeg",
+    alt: "Custom welded metal console table built by Vinny's Custom Metal Fabricators in Norwalk CT",
     title: "Custom Console Table",
   },
   {
     src: "/images/gallery/C2456C59-7C5A-4EDF-B622-207D9D0C2E42.jpeg",
+    alt: "Curved staircase railing with custom metalwork in Fairfield County CT residential home",
     title: "Curved Staircase Railing",
   },
   {
     src: "/images/gallery/0CCC0105-E81D-4145-9892-DADA0EF87FF1.jpeg",
+    alt: "Custom side entry security gate fabricated and installed in Norwalk Connecticut",
     title: "Custom Side Entry Gate",
   },
   {
     src: "/images/gallery/2D5CAF1E-9EC6-46AC-8A6F-DAD49AE6AC27.jpeg",
+    alt: "Vertical baluster staircase railing installed by welder in Norwalk CT",
     title: "Vertical Baluster Staircase",
   },
   {
     src: "/images/gallery/26D37317-941E-441A-875B-C901B40893BE.jpeg",
+    alt: "Deck cable railing with wood cap rail installed in Connecticut by Vinny's Metal Fabricators",
     title: "Deck Cable Railing",
   },
   {
     src: "/images/gallery/5E316FE1-D332-46FE-B106-DE520275F71A.jpeg",
+    alt: "Custom fireplace screen hand-fabricated by metal fabricator in Norwalk CT",
     title: "Custom Fireplace Screen",
   },
   {
     src: "/images/gallery/110F69FC-B2D4-4D66-B263-D0B51DFDF361.jpeg",
+    alt: "Exterior balcony railings fabricated and installed for Fairfield County CT residence",
     title: "Exterior Balcony Railings",
   },
+]
+
+const faqItems = [
+  {
+    question: "What types of metal fabrication services do you offer in Norwalk CT?",
+    answer:
+      "We offer a full range of metal fabrication services including custom railings and handrails, driveway and garden gates, structural steel fabrication, MIG/TIG/stick welding, custom brackets and hardware, decorative metalwork like fireplace screens and furniture, and weld repair and restoration. We work with steel, stainless steel, and aluminum.",
+  },
+  {
+    question: "What areas in Connecticut do you serve?",
+    answer:
+      "We're based in Norwalk, CT and serve all of Fairfield County including Westport, Stamford, Bridgeport, Fairfield, Darien, New Canaan, Milford, Danbury, Trumbull, Shelton, Weston, Wilton, Ridgefield, Greenwich, and surrounding towns. We also take on projects throughout Connecticut.",
+  },
+  {
+    question: "How long does a custom metal fabrication project take?",
+    answer:
+      "Project timelines vary based on complexity. Simple repairs or small brackets can be completed in a few days. Custom railings and gates typically take 2-4 weeks from measurement to installation. Large structural steel projects may take longer. We'll give you a clear timeline when we discuss your project.",
+  },
+  {
+    question: "Do you work with both residential and commercial clients?",
+    answer:
+      "Yes, we handle projects for homeowners, contractors, businesses, and property managers. Whether it's a custom staircase railing for your home, security fencing for a commercial property, or structural steel for a construction project, we have the experience to deliver.",
+  },
+  {
+    question: "What types of welding do you offer?",
+    answer:
+      "We offer MIG, TIG, and stick welding services. Our certified welders work with steel, stainless steel, and aluminum. We handle everything from structural welds to precision decorative work, both on-site and in our Norwalk shop.",
+  },
+  {
+    question: "Can you do on-site welding and repairs?",
+    answer:
+      "Yes, we offer mobile welding and on-site repair services throughout Fairfield County and greater Connecticut. Whether you need emergency weld repairs, structural reinforcement, or rust restoration, we can come to your location.",
+  },
+]
+
+const serviceAreas = [
+  "Norwalk",
+  "Westport",
+  "Stamford",
+  "Bridgeport",
+  "Fairfield",
+  "Darien",
+  "New Canaan",
+  "Milford",
+  "Danbury",
+  "Trumbull",
+  "Shelton",
+  "Weston",
+  "Wilton",
+  "Ridgefield",
+  "Greenwich",
+  "Stratford",
+  "Monroe",
+  "Easton",
+  "Redding",
+  "Bethel",
 ]
 
 export default function HomePage() {
@@ -128,21 +197,40 @@ export default function HomePage() {
     <>
       {/* ===== HERO ===== */}
       <section id="home" className="relative overflow-hidden bg-primary">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(255,255,255,0.06),transparent_70%)]" />
+        {/* Background image on mobile */}
+        <div className="absolute inset-0 lg:hidden">
+          <Image
+            src="/images/gallery/26D37317-941E-441A-875B-C901B40893BE.jpeg"
+            alt="Custom deck cable railing by Vinny's Metal Fabricators"
+            fill
+            className="object-cover opacity-15"
+            priority
+          />
+        </div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(255,255,255,0.04),transparent_70%)]" />
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
           <div className="relative grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-                Norwalk, Connecticut
-              </p>
-              <h1 className="mt-4 font-display text-4xl font-bold uppercase tracking-wide text-primary-foreground sm:text-5xl lg:text-6xl">
+              <Image
+                src="/images/logo.png"
+                alt="Vinny's Custom Metal Fabrications"
+                width={400}
+                height={200}
+                className="h-auto w-64 brightness-0 invert sm:w-80"
+                priority
+              />
+              <div className="ornamental-divider ornamental-divider-light mt-6 max-w-xs">
+                <span className="text-xs tracking-[0.3em] text-primary-foreground/40">
+                  EST. 2002
+                </span>
+              </div>
+              <h1 className="mt-6 font-display text-3xl font-bold uppercase tracking-wide text-primary-foreground sm:text-4xl lg:text-5xl">
                 Built Strong.{" "}
                 <span className="text-brand">Crafted Right.</span>
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-primary-foreground/70">
+              <p className="mt-5 text-lg leading-relaxed text-primary-foreground/70">
                 Custom metal fabrication, welding, railings, gates, and more.
-                Vinny&apos;s delivers precision metalwork backed by decades of
-                hands-on experience.
+                Precision metalwork backed by decades of hands-on artistry.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button
@@ -151,14 +239,14 @@ export default function HomePage() {
                   className="bg-brand text-brand-foreground hover:bg-brand/90"
                 >
                   <a href="#quote">
-                    Get a Free Quote
+                    Start Your Project
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
                 <Button
                   asChild
                   size="lg"
-                  className="bg-brand text-brand-foreground hover:bg-brand/90"
+                  className="border border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
                 >
                   <a href="tel:+12036678835">
                     <Phone className="mr-2 h-4 w-4" />
@@ -168,9 +256,9 @@ export default function HomePage() {
               </div>
               <div className="mt-10 grid grid-cols-3 gap-6">
                 {[
-                  { value: "20+", label: "Years Exp." },
-                  { value: "500+", label: "Projects" },
-                  { value: "5 Stars", label: "Rated" },
+                  { value: "20+", label: "Years Experience" },
+                  { value: "500+", label: "Projects Completed" },
+                  { value: "5 Stars", label: "Customer Rated" },
                 ].map((stat) => (
                   <div key={stat.label}>
                     <p className="text-2xl font-bold text-brand">{stat.value}</p>
@@ -183,7 +271,7 @@ export default function HomePage() {
               <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                 <Image
                   src="/images/gallery/A0D7BFA6-145A-41EA-847B-B47CE85FA432.jpeg"
-                  alt="Grand staircase railing"
+                  alt="Custom grand staircase railing fabricated by Vinny's in Norwalk CT"
                   fill
                   className="object-cover"
                   priority
@@ -191,8 +279,8 @@ export default function HomePage() {
               </div>
               <div className="relative mt-8 aspect-[3/4] overflow-hidden rounded-xl">
                 <Image
-                  src="/images/gallery/D32FB076-4C76-4A7E-8405-59D345DE0537.jpeg"
-                  alt="Steel and glass barn doors"
+                  src="/images/gallery/26D37317-941E-441A-875B-C901B40893BE.jpeg"
+                  alt="Custom deck cable railing with wood cap rail in Connecticut"
                   fill
                   className="object-cover"
                   priority
@@ -213,6 +301,9 @@ export default function HomePage() {
             <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Our Services
             </h2>
+            <div className="ornamental-divider mx-auto mt-3">
+              <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+            </div>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
               From concept to completion, we handle every aspect of metal
               fabrication with precision and care.
@@ -252,6 +343,9 @@ export default function HomePage() {
             <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Recent Projects
             </h2>
+            <div className="ornamental-divider mx-auto mt-3">
+              <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+            </div>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
               Browse some of our custom metalwork for homes and businesses across
               Connecticut.
@@ -266,7 +360,7 @@ export default function HomePage() {
               >
                 <Image
                   src={item.src}
-                  alt={item.title}
+                  alt={item.alt}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -290,10 +384,13 @@ export default function HomePage() {
                 Why Vinny&apos;s
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
-                Quality You Can Count On
+                Artistry in Every Detail
               </h2>
+              <div className="ornamental-divider mt-3 max-w-xs">
+                <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+              </div>
               <p className="mt-4 text-muted-foreground">
-                When you choose Vinny&apos;s, you&apos;re choosing a team that
+                When you choose Vinny&apos;s, you&apos;re choosing an artist who
                 takes pride in every weld, every cut, and every finished piece.
               </p>
               <ul className="mt-8 space-y-4">
@@ -302,7 +399,7 @@ export default function HomePage() {
                   "Custom solutions for residential & commercial",
                   "Quality materials and certified welding",
                   "On-time delivery and competitive pricing",
-                  "Free estimates on all projects",
+                  "No-pressure consultations on every project",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
@@ -316,7 +413,7 @@ export default function HomePage() {
                   className="bg-brand text-brand-foreground hover:bg-brand/90"
                 >
                   <a href="#quote">
-                    Request a Free Quote
+                    Let&apos;s Talk About Your Project
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
@@ -368,6 +465,9 @@ export default function HomePage() {
             <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
               Simple Process, Great Results
             </h2>
+            <div className="ornamental-divider mx-auto mt-3">
+              <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+            </div>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -379,9 +479,9 @@ export default function HomePage() {
               },
               {
                 step: "02",
-                title: "Get a Free Estimate",
+                title: "We'll Discuss the Details",
                 description:
-                  "We provide a detailed, no-obligation estimate so you know exactly what to expect.",
+                  "We review your project and provide a clear breakdown so you know exactly what to expect.",
               },
               {
                 step: "03",
@@ -412,19 +512,91 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== FAQ ===== */}
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-brand">
+              Common Questions
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+            <div className="ornamental-divider mx-auto mt-3">
+              <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+            </div>
+          </div>
+          <div className="mx-auto mt-12 max-w-3xl divide-y divide-border">
+            {faqItems.map((item) => (
+              <details key={item.question} className="group py-5">
+                <summary className="flex cursor-pointer items-center justify-between text-left font-semibold text-primary">
+                  {item.question}
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== SERVICE AREAS ===== */}
+      <section className="bg-secondary py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-brand">
+              Serving Fairfield County & Beyond
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
+              Metal Fabrication Across Connecticut
+            </h2>
+            <div className="ornamental-divider mx-auto mt-3">
+              <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+            </div>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+              Based in Norwalk, we provide custom metal fabrication, welding, and
+              repair services throughout Fairfield County and surrounding areas.
+            </p>
+          </div>
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+            {serviceAreas.map((area) => (
+              <span
+                key={area}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-primary"
+              >
+                <MapPinned className="h-3.5 w-3.5 text-brand" />
+                {area}, CT
+              </span>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Don&apos;t see your town? We likely serve your area too.{" "}
+            <a href="#quote" className="font-medium text-brand hover:underline">
+              Contact us
+            </a>{" "}
+            to find out.
+          </p>
+        </div>
+      </section>
+
       {/* ===== QUOTE FORM + CONTACT ===== */}
       <section id="quote" className="scroll-mt-16 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-              Get Started
+              Let&apos;s Connect
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-primary sm:text-4xl">
-              Request a Free Quote
+              Let&apos;s Build Something
             </h2>
+            <div className="ornamental-divider mx-auto mt-3">
+              <span className="h-1.5 w-1.5 rotate-45 bg-brand" />
+            </div>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Tell us about your project and we&apos;ll get back to you within
-              one business day.
+              Tell us about your project and we&apos;ll reach out to discuss the
+              details.
             </p>
           </div>
 
@@ -492,11 +664,11 @@ export default function HomePage() {
               <Card className="border-brand/20 bg-brand/5">
                 <CardContent className="p-6">
                   <h3 className="text-lg font-semibold text-primary">
-                    Why Get a Quote?
+                    Why Reach Out?
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {[
-                      "100% free, no obligation",
+                      "No-pressure conversation",
                       "Response within 1 business day",
                       "Detailed project breakdown",
                       "Transparent pricing",
