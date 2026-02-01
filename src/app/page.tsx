@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import {
   Wrench,
   Shield,
@@ -186,8 +187,22 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="aspect-[4/5] rounded-lg bg-muted" />
-              <div className="mt-8 aspect-[4/5] rounded-lg bg-muted" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
+                <Image
+                  src="/images/gallery/A0D7BFA6-145A-41EA-847B-B47CE85FA432.jpeg"
+                  alt="Grand staircase with custom metal railing"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-lg bg-muted">
+                <Image
+                  src="/images/gallery/D32FB076-4C76-4A7E-8405-59D345DE0537.jpeg"
+                  alt="Custom steel and glass sliding barn doors"
+                  fill
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -209,17 +224,39 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
+            {[
+              {
+                src: "/images/gallery/0365FBB2-CFD5-4EEC-8D81-17C178F426AC.jpeg",
+                title: "Modern Staircase Railing",
+                category: "Railings",
+              },
+              {
+                src: "/images/gallery/03838813-EDF6-4D14-903C-2BF3BC62B00A.jpeg",
+                title: "Custom Fireplace Surround",
+                category: "Decorative",
+              },
+              {
+                src: "/images/gallery/E249D1D5-DCF3-4E05-8804-10442367F8DA.jpeg",
+                title: "Custom Console Table",
+                category: "Custom Fabrication",
+              },
+            ].map((project) => (
               <div
-                key={i}
+                key={project.title}
                 className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-muted"
               >
+                <Image
+                  src={project.src}
+                  alt={project.title}
+                  fill
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-6 opacity-0 transition-opacity group-hover:opacity-100">
                   <div>
                     <p className="text-sm font-semibold text-white">
-                      Project {i}
+                      {project.title}
                     </p>
-                    <p className="text-xs text-white/70">Custom Fabrication</p>
+                    <p className="text-xs text-white/70">{project.category}</p>
                   </div>
                 </div>
               </div>
