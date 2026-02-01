@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Flame, Phone, Mail, MapPin, Clock } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 
@@ -25,21 +24,21 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">Services</h3>
             <ul className="mt-4 space-y-2 text-sm text-primary-foreground/70">
-              <li><Link href="/services" className="hover:text-brand transition-colors">Custom Fabrication</Link></li>
-              <li><Link href="/services" className="hover:text-brand transition-colors">Welding Services</Link></li>
-              <li><Link href="/services" className="hover:text-brand transition-colors">Railings & Gates</Link></li>
-              <li><Link href="/services" className="hover:text-brand transition-colors">Structural Steel</Link></li>
-              <li><Link href="/services" className="hover:text-brand transition-colors">Repairs & Maintenance</Link></li>
+              <li><a href="#services" className="hover:text-brand transition-colors">Custom Fabrication</a></li>
+              <li><a href="#services" className="hover:text-brand transition-colors">Welding Services</a></li>
+              <li><a href="#services" className="hover:text-brand transition-colors">Railings & Gates</a></li>
+              <li><a href="#services" className="hover:text-brand transition-colors">Structural Steel</a></li>
+              <li><a href="#services" className="hover:text-brand transition-colors">Repairs & Maintenance</a></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">Quick Links</h3>
             <ul className="mt-4 space-y-2 text-sm text-primary-foreground/70">
-              <li><Link href="/" className="hover:text-brand transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-brand transition-colors">About Us</Link></li>
-              <li><Link href="/gallery" className="hover:text-brand transition-colors">Gallery</Link></li>
-              <li><Link href="/quote" className="hover:text-brand transition-colors">Request a Quote</Link></li>
+              <li><a href="#home" className="hover:text-brand transition-colors">Home</a></li>
+              <li><a href="#services" className="hover:text-brand transition-colors">Services</a></li>
+              <li><a href="#gallery" className="hover:text-brand transition-colors">Gallery</a></li>
+              <li><a href="#quote" className="hover:text-brand transition-colors">Request a Quote</a></li>
             </ul>
           </div>
 
