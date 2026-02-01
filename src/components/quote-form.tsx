@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Send, CheckCircle, Phone } from "lucide-react"
+import { Send, CheckCircle, Phone, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -28,11 +28,36 @@ const serviceOptions = [
 
 export function QuoteForm() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState("")
   const [service, setService] = useState("")
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setError("")
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    formData.append("service", service)
+    formData.append("_subject", `New Quote Request: ${service}`)
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/Vcmf2022@yahoo.com", {
+        method: "POST",
+        body: formData,
+      })
+
+      if (res.ok) {
+        setSubmitted(true)
+      } else {
+        setError("Something went wrong. Please try again or call us directly.")
+      }
+    } catch {
+      setError("Something went wrong. Please try again or call us directly.")
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (submitted) {
@@ -61,6 +86,9 @@ export function QuoteForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">Full Name *</Label>
@@ -117,25 +145,27 @@ export function QuoteForm() {
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="photos">Reference Photos (optional)</Label>
-        <Input
-          id="photos"
-          name="photos"
-          type="file"
-          multiple
-          accept="image/*"
-          className="file:mr-4 file:rounded-md file:border-0 file:bg-brand/10 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand hover:file:bg-brand/20"
-        />
-      </div>
+      {error && (
+        <p className="text-sm text-destructive">{error}</p>
+      )}
 
       <Button
         type="submit"
         size="lg"
+        disabled={submitting}
         className="w-full bg-brand text-brand-foreground hover:bg-brand/90 sm:w-auto"
       >
-        <Send className="mr-2 h-4 w-4" />
-        Submit Quote Request
+        {submitting ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Sending...
+          </>
+        ) : (
+          <>
+            <Send className="mr-2 h-4 w-4" />
+            Submit Quote Request
+          </>
+        )}
       </Button>
     </form>
   )
